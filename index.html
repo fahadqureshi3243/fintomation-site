@@ -264,7 +264,7 @@ textarea{min-height:110px;resize:vertical}
     <div>
       <h2>Which process eats your month-end?</h2>
       <p class="lede" style="margin-top:14px">Tell me the process and the systems involved. I'll come back with a short plan: what can be automated, what stays manual, and roughly how long it takes.</p>
-      <div class="ways"><div>Email: <a href="mailto:fahadqureshi3243@gmail.com">fahadqureshi3243@gmail.com</a></div><div>LinkedIn: <a href="https://www.linkedin.com/in/fahad-q">linkedin.com/in/fahad-q</a></div><div style="color:var(--mute)">Based in Al Khobar, working across Saudi Arabia and Pakistan</div></div>
+      <div class="ways"><div>Email: <a href="mailto:info@fintomation.com">info@fintomation.com</a></div><div>LinkedIn: <a href="https://www.linkedin.com/in/fahad-q">linkedin.com/in/fahad-q</a></div><div style="color:var(--mute)">Based in Al Khobar, working across Saudi Arabia and Pakistan</div></div>
     </div>
     <form id="cform">
       <div class="two"><label for="cn">Name<input id="cn" required autocomplete="name"></label><label for="cc">Company<input id="cc" autocomplete="organization"></label></div>
@@ -331,7 +331,7 @@ let i=0,sec=12;const reduce=matchMedia('(prefers-reduced-motion: reduce)').match
 const tick=()=>{nodes.forEach((n,k)=>{n.classList.toggle('on',k===i);n.classList.toggle('done',k<i)});lm.textContent=LOG[i][0];lv.textContent=LOG[i][1];sec+=3;lt.textContent=`18:04:${String(sec%60).padStart(2,'0')}`;i=(i+1)%nodes.length;if(i===0)sec=9};
 tick();if(!reduce)setInterval(tick,2200);
 
-document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const s=document.getElementById('sent');s.style.display='block';s.textContent=`Thanks ${document.getElementById('cn').value.trim()||''}. This preview can't send messages yet, so please email fahadqureshi3243@gmail.com with these details.`});
+document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();const s=document.getElementById('sent');s.style.display='block';s.textContent=`Thanks ${document.getElementById('cn').value.trim()||''}. This preview can't send messages yet, so please email info@fintomation.com with these details.`});
 }
 </script>
 </body>
