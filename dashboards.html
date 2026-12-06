@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fintomation Dashboards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a6e"/><stop offset=".5" stop-color="#b04cf5"/><stop offset="1" stop-color="#3d7bff"/></linearGradient></defs><rect x="1" y="1" width="32" height="32" rx="9" fill="url(#lg)"/><circle cx="11" cy="12" r="4" fill="#05070d"/><circle cx="23" cy="22" r="4" fill="#fff"/><path d="M14 13.5c6 1 3 7 6 7.5" stroke="#05070d" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span>Fintomation<small>Finance on autopilot</small></span></a>
+  <nav aria-label="Main"><a href="index.html">Automations</a><a href="dashboards.html" aria-current="page">Dashboards</a><a href="index.html#how">How it works</a><a href="index.html#contact">Contact</a></nav>
+  <a class="btn pri" href="index.html#contact">Book a call</a>
+</div></header>
+
+<style>
+.dh{color:#fff;padding-bottom:0}
+.dh .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.dh .lede{color:var(--mute)}
+.feature{margin-top:40px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;border-radius:18px 18px 0 0;overflow:hidden;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-bottom:0;box-shadow:0 -30px 80px -30px rgba(176,76,245,.45)}
+.feature img{width:100%;height:100%;object-fit:cover;object-position:top left;min-height:260px}
+.feature .txt{padding:clamp(20px,3vw,34px);display:grid;gap:12px;align-content:center}
+.feature .txt p{color:var(--mute)}
+.feature .meta{font-size:14px;color:var(--tealt);font-weight:600}
+@media(max-width:900px){.dh .top,.feature{grid-template-columns:1fr}}
+</style>
+<section class="band dh">
+  <div class="wrap">
+    <div class="top">
+      <h1>Power BI dashboards finance leaders actually open</h1>
+      <p class="lede">Fifteen complete reports across oil and gas, construction, manufacturing, healthcare and more. Every number is made-up sample data in SAR; the logic is real.</p>
+    </div>
+    <div class="feature" id="feat"></div>
+  </div>
+</section>
+
+<style>
+.tools{position:sticky;top:68px;z-index:10;background:rgba(5,7,13,.7);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:14px}
+.tools .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tools input,.tools select{font:16px Inter,sans-serif;min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tools input{flex:1 1 200px}
+.count{font-size:14px;color:var(--mute);margin-left:auto}
+@media(max-width:820px){.tools{top:0;position:static}.count{margin-left:0;width:100%}}
+</style>
+<section class="band tools" aria-label="Filter dashboards">
+  <div class="wrap">
+    <div id="ind" style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Industry"></div>
+    <select id="fn" aria-label="Finance function"></select>
+    <input id="q" type="search" placeholder="Search IFRS 16, treasury, VAT…" aria-label="Search dashboards">
+    <span class="count" id="count"></span>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(176,76,245,.7);box-shadow:0 20px 50px -20px rgba(176,76,245,.5)}
+.card button.shot{all:unset;cursor:zoom-in;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--soft);border-bottom:1px solid var(--line)}
+.card button.shot:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+.card img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .4s}
+.card:hover img{transform:scale(1.03)}
+.card .shot{position:relative}
+.pages{position:absolute;left:12px;top:12px;padding:5px 11px;border-radius:999px;background:rgba(5,7,13,.75);backdrop-filter:blur(6px);color:#fff;font-size:12.5px;font-weight:600;border:1px solid rgba(255,255,255,.18)}
+.strip{display:flex;gap:6px;padding:10px 12px 0;overflow-x:auto}
+.strip button{all:unset;cursor:pointer;flex:0 0 56px;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line);opacity:.75}
+.strip button:hover,.strip button:focus-visible{opacity:1;border-color:#b04cf5}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.card .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap}
+.card .tags span{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--mute)}
+.card .tags span:first-child{color:#fff;background:linear-gradient(120deg,#7a2be0,#d0359a)}
+.card p{color:var(--mute);font-size:15px}
+.card .foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.card .foot a{color:var(--tealt);font-weight:600;text-decoration:none;font-size:14px}
+.empty{grid-column:1/-1;padding:48px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--mute)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:36px">
+  <div class="wrap"><div class="grid" id="grid"></div></div>
+</section>
+
+<style>
+.cta{background:transparent}
+.cta .wrap{padding:clamp(24px,3vw,40px);border-radius:22px;background:linear-gradient(120deg,rgba(255,90,110,.22),rgba(176,76,245,.22),rgba(61,123,255,.22));border:1px solid var(--line)}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta p{color:var(--mute);margin-top:8px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(3,5,10,.92);backdrop-filter:blur(6px);display:none;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:16px max(3vw,12px)}
+.lb.open{display:grid}
+.lb .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff}
+.lb .hd span{color:var(--mute);font-size:14px;margin-left:10px;font-weight:500}
+.lb .im{position:relative}
+.lb .nv{position:absolute;top:50%;transform:translateY(-50%);z-index:2}
+.lb .nv.l{left:4px}.lb .nv.r{right:4px}
+.lb .th{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;justify-content:safe center}
+.lb .th button{all:unset;cursor:pointer;flex:0 0 96px;height:56px;border-radius:8px;overflow:hidden;border:2px solid transparent;opacity:.6}
+.lb .th button[aria-current]{border-color:#b04cf5;opacity:1}
+.lb .th img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.lb .hd b{font:700 17px "Plus Jakarta Sans",sans-serif}
+.lb .hd button,.lb .nv{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(11,15,28,.85);color:#fff;font-size:20px;cursor:pointer;flex:none}
+.lb .im{overflow:auto;display:grid;place-items:center}
+.lb img{max-height:100%;max-width:100%;border-radius:10px}
+</style>
+<section class="band cta">
+  <div class="wrap">
+    <div><h2>Want this on your own numbers?</h2><p>I build dashboards on your chart of accounts and ERP exports, and train your team to keep them running.</p></div>
+    <a class="btn pri" href="index.html#contact">Book a call</a>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Dashboard pages"><div class="hd"><b><span id="lbt"></span><span id="lbn"></span></b><button type="button" id="lbx" aria-label="Close">×</button></div><div class="im"><button type="button" class="nv l" id="lbp" aria-label="Previous page">←</button><img id="lbi" alt=""><button type="button" class="nv r" id="lbr" aria-label="Next page">→</button></div><div class="th" id="lbs"></div></div>
+
+<footer>
+  <div class="wrap">
+    <div><a class="logo" href="index.html" style="color:#fff"><span>Fintomation<small>Finance on autopilot</small></span></a><p style="margin-top:14px;font-size:15px;max-width:36ch">n8n automations and Power BI dashboards for finance teams in Saudi Arabia and Pakistan.</p></div>
+    <div><h4>Services</h4><ul><li><a href="index.html#flows">n8n automations</a></li><li><a href="dashboards.html">Power BI dashboards</a></li><li><a href="index.html#how">How it works</a></li></ul></div>
+    <div><h4>Dashboards</h4><ul><li><a href="#grid">IFRS and close</a></li><li><a href="#grid">Tax and compliance</a></li><li><a href="#grid">FP&amp;A</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="index.html#contact">Book a call</a></li><li><a href="https://www.linkedin.com/in/fahad-q">LinkedIn</a></li><li>Al Khobar, Saudi Arabia</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Fintomation · Founded by Fahad Qureshi</span><span>All dashboards use made-up sample data.</span></div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+{
+const D=(window.SITE?.pbi)||[];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const host='';
+const dl=x=>x.download?(x.download.startsWith('http')?x.download:host+x.download):'';
+const short=t=>String(t).split(':')[0].replace(/\s*\(KSA\)/,'');
+const f=D.find(x=>/Treasury/.test(x.title))||D[0];
+if(f)document.getElementById('feat').innerHTML=`<img src="${esc(f.img)}" alt="${esc(f.title)} overview page"><div class="txt"><span class="meta">Featured · ${esc(f.meta)}</span><h2 style="font-size:clamp(24px,2.6vw,32px)">${esc(f.title)}</h2><p>${esc(f.desc)}</p><a class="btn pri" style="justify-self:start" href="#grid">Browse all dashboards</a></div>`;
+const inds=["All",...new Set(D.map(x=>x.industry))];
+const fns=["All functions",...new Set(D.map(x=>x.fn))].sort((a,b)=>a==="All functions"?-1:b==="All functions"?1:a.localeCompare(b));
+let ind="All";
+const IE=document.getElementById('ind'),FE=document.getElementById('fn'),QE=document.getElementById('q'),G=document.getElementById('grid'),C=document.getElementById('count');
+FE.innerHTML=fns.map(x=>`<option>${esc(x)}</option>`).join('');
+const draw=()=>{
+ IE.innerHTML=inds.map(x=>`<button type="button" class="chip" data-i="${esc(x)}" aria-pressed="${x===ind}">${esc(x==="All"?"All industries":x)}</button>`).join('');
+ const q=QE.value.trim().toLowerCase(),fn=FE.value;
+ const L=D.filter(x=>(ind==="All"||x.industry===ind)&&(fn==="All functions"||x.fn===fn)&&(!q||(x.title+' '+x.desc+' '+x.fn+' '+x.industry).toLowerCase().includes(q)));
+ C.textContent=`${L.length} of ${D.length} dashboards`;
+ G.innerHTML=L.length?L.map(x=>`<article class="card"><button class="shot" type="button" data-k="${D.indexOf(x)}" data-i="0" aria-label="View all pages of ${esc(short(x.title))}"><img src="${esc(x.img)}" alt="" loading="lazy"><span class="pages">${(x.images||[x.img]).length} pages</span></button><div class="strip">${(x.images||[]).slice(1).map((im,j)=>`<button type="button" class="pg" data-k="${D.indexOf(x)}" data-i="${j+1}" aria-label="Page ${j+2}"><img src="${esc(im)}" alt="" loading="lazy"></button>`).join('')}</div><div class="b"><div class="tags"><span>${esc(x.fn)}</span><span>${esc(x.industry)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><div class="foot"><span>${esc(x.meta)}</span>${dl(x)?`<a href="${esc(dl(x))}">Download .pbix</a>`:''}</div></div></article>`).join(''):`<div class="empty">No dashboards match. Try another industry or clear the search.</div>`;
+};
+IE.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ind=b.dataset.i;draw()});
+FE.addEventListener('change',draw);QE.addEventListener('input',draw);
+draw();
+const lb=document.getElementById('lb'),li=document.getElementById('lbi'),lt=document.getElementById('lbt'),ln=document.getElementById('lbn'),ls=document.getElementById('lbs');
+let last=null,cx=null,ci=0;
+const show=()=>{const ims=cx.images&&cx.images.length?cx.images:[cx.img];ci=(ci+ims.length)%ims.length;li.src=ims[ci];li.alt=cx.title+' page '+(ci+1);ln.textContent=`Page ${ci+1} of ${ims.length}`;ls.innerHTML=ims.map((im,j)=>`<button type="button" data-j="${j}" aria-label="Page ${j+1}"${j===ci?' aria-current="true"':''}><img src="${esc(im)}" alt=""></button>`).join('');ls.children[ci]?.scrollIntoView({block:'nearest',inline:'center'})};
+G.addEventListener('click',e=>{const b=e.target.closest('.shot,.pg');if(!b)return;cx=D[+b.dataset.k];ci=+b.dataset.i||0;last=b;lt.textContent=cx.title;show();lb.classList.add('open');document.getElementById('lbx').focus()});
+ls.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){ci=+b.dataset.j;show()}});
+document.getElementById('lbp').onclick=()=>{ci--;show()};document.getElementById('lbr').onclick=()=>{ci++;show()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='ArrowLeft'){ci--;show()}if(e.key==='ArrowRight'){ci++;show()}});
+const close=()=>{lb.classList.remove('open');last?.focus()};
+document.getElementById('lbx').onclick=close;
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('im'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open'))close()});
+}
+</script>
+</body>
+</html>
