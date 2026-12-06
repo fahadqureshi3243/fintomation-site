@@ -233,14 +233,15 @@
 .vid .th::after{content:"";position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:#fffffff0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7v10l8-5z' fill='%230a1d33'/%3E%3C/svg%3E") center/22px no-repeat}
 .vid b{font:700 16px/1.3 "Plus Jakarta Sans",sans-serif}
 .vid span{font-size:13px;color:var(--mute)}
+.vsoon{margin-top:28px;min-height:180px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:18px;background:var(--glass);color:var(--mute);font-size:16px}
 .vhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 .arrows{display:flex;gap:8px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 </style>
 <section class="band vids">
   <div class="wrap">
-    <div class="vhead"><div><h2>Watch how it works</h2><p class="lede" style="margin-top:10px">Short narrated explainers on automation, IFRS and Saudi tax.</p></div><div class="arrows"><button type="button" id="vp" aria-label="Previous videos">←</button><button type="button" id="vn" aria-label="Next videos">→</button></div></div>
-    <div class="row" id="vrow"></div>
+    <div class="vhead"><div><h2>Watch how it works</h2><p class="lede" style="margin-top:10px">Short narrated explainers on automation, IFRS and Saudi tax.</p></div></div>
+    <div class="vsoon">Explainer videos coming soon.</div>
   </div>
 </section>
 
@@ -319,10 +320,7 @@ document.getElementById('flowClose').onclick=closeFlow;dlg.addEventListener('cli
 ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;drawF()});
 drawF();
 
-const vr=document.getElementById('vrow');
-vr.innerHTML=(window.SITE?.video||[]).map(v=>`<a class="vid" href="https://fahadautomates.com/"><div class="th"><img src="${esc(v.img)}" alt="" loading="lazy"></div><b>${esc(String(v.title).replace(/ by Fahad/,''))}</b><span>${esc(String(v.meta).split('·')[0].trim())} · ${esc(v.fn)}</span></a>`).join('');
-const step=d=>vr.scrollBy({left:d*(vr.firstElementChild?.offsetWidth+18||300),behavior:'smooth'});
-document.getElementById('vp').onclick=()=>step(-1);document.getElementById('vn').onclick=()=>step(1);
+/* video row: add videos to window.SITE.video and restore the renderer when ready */
 
 const nodes=[...document.querySelectorAll('#flow .node')];
 const LOG=[["INV-2291 from Gulf Valves Trading received by email","SAR 18,400.00"],["AI read 6 lines, VAT no. 310245871500003","VAT 15%"],["No duplicate found in the last 24 months","pass"],["Matched to PO-4471 and GRN-9182, within 2% tolerance","pass"],["Sent to the Finance Manager, limit SAR 50,000","approved"],["Posted to the ERP and logged for Power BI","done"]];
