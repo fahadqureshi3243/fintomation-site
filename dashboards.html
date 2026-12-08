@@ -76,7 +76,8 @@
 .card .tags span:first-child{color:#fff;background:linear-gradient(120deg,#7a2be0,#d0359a)}
 .card p{color:var(--mute);font-size:15px}
 .card .foot{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
-.card .foot a{color:var(--tealt);font-weight:600;text-decoration:none;font-size:14px}
+.card .foot a.req{color:#fff;font-weight:600;text-decoration:none;font-size:13.5px;padding:8px 14px;border-radius:999px;background:var(--grad);white-space:nowrap}
+.card .foot a.req:hover{filter:brightness(1.1)}
 .empty{grid-column:1/-1;padding:48px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--mute)}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}}
@@ -131,10 +132,10 @@
 const D=(window.SITE?.pbi)||[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const host='';
-const dl=x=>x.download?(x.download.startsWith('http')?x.download:host+x.download):'';
+const req=x=>'mailto:info@fintomation.com?subject='+encodeURIComponent('Dashboard request: '+short(x.title))+'&body='+encodeURIComponent(`Hi Fintomation,\n\nI'd like to request the "${x.title}" dashboard.\n\nName:\nCompany:\nPhone / WhatsApp:\nWhat I need it for:\n\nThanks`);
 const short=t=>String(t).split(':')[0].replace(/\s*\(KSA\)/,'');
 const f=D.find(x=>/Treasury/.test(x.title))||D[0];
-if(f)document.getElementById('feat').innerHTML=`<img src="${esc(f.img)}" alt="${esc(f.title)} overview page"><div class="txt"><span class="meta">Featured · ${esc(f.meta)}</span><h2 style="font-size:clamp(24px,2.6vw,32px)">${esc(f.title)}</h2><p>${esc(f.desc)}</p><a class="btn pri" style="justify-self:start" href="#grid">Browse all dashboards</a></div>`;
+if(f)document.getElementById('feat').innerHTML=`<img src="${esc(f.img)}" alt="${esc(f.title)} overview page"><div class="txt"><span class="meta">Featured · ${esc(f.meta)}</span><h2 style="font-size:clamp(24px,2.6vw,32px)">${esc(f.title)}</h2><p>${esc(f.desc)}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" href="${esc(req(f))}">Request this dashboard</a><a class="btn ghost" href="#grid">Browse all dashboards</a></div></div>`;
 const inds=["All",...new Set(D.map(x=>x.industry))];
 const fns=["All functions",...new Set(D.map(x=>x.fn))].sort((a,b)=>a==="All functions"?-1:b==="All functions"?1:a.localeCompare(b));
 let ind="All";
@@ -145,7 +146,7 @@ const draw=()=>{
  const q=QE.value.trim().toLowerCase(),fn=FE.value;
  const L=D.filter(x=>(ind==="All"||x.industry===ind)&&(fn==="All functions"||x.fn===fn)&&(!q||(x.title+' '+x.desc+' '+x.fn+' '+x.industry).toLowerCase().includes(q)));
  C.textContent=`${L.length} of ${D.length} dashboards`;
- G.innerHTML=L.length?L.map(x=>`<article class="card"><button class="shot" type="button" data-k="${D.indexOf(x)}" data-i="0" aria-label="View all pages of ${esc(short(x.title))}"><img src="${esc(x.img)}" alt="" loading="lazy"><span class="pages">${(x.images||[x.img]).length} pages</span></button><div class="strip">${(x.images||[]).slice(1).map((im,j)=>`<button type="button" class="pg" data-k="${D.indexOf(x)}" data-i="${j+1}" aria-label="Page ${j+2}"><img src="${esc(im)}" alt="" loading="lazy"></button>`).join('')}</div><div class="b"><div class="tags"><span>${esc(x.fn)}</span><span>${esc(x.industry)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><div class="foot"><span>${esc(x.meta)}</span>${dl(x)?`<a href="${esc(dl(x))}">Download .pbix</a>`:''}</div></div></article>`).join(''):`<div class="empty">No dashboards match. Try another industry or clear the search.</div>`;
+ G.innerHTML=L.length?L.map(x=>`<article class="card"><button class="shot" type="button" data-k="${D.indexOf(x)}" data-i="0" aria-label="View all pages of ${esc(short(x.title))}"><img src="${esc(x.img)}" alt="" loading="lazy"><span class="pages">${(x.images||[x.img]).length} pages</span></button><div class="strip">${(x.images||[]).slice(1).map((im,j)=>`<button type="button" class="pg" data-k="${D.indexOf(x)}" data-i="${j+1}" aria-label="Page ${j+2}"><img src="${esc(im)}" alt="" loading="lazy"></button>`).join('')}</div><div class="b"><div class="tags"><span>${esc(x.fn)}</span><span>${esc(x.industry)}</span></div><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><div class="foot"><span>${esc(x.meta)}</span><a class="req" href="${esc(req(x))}">Request this dashboard →</a></div></div></article>`).join(''):`<div class="empty">No dashboards match. Try another industry or clear the search.</div>`;
 };
 IE.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ind=b.dataset.i;draw()});
 FE.addEventListener('change',draw);QE.addEventListener('input',draw);
